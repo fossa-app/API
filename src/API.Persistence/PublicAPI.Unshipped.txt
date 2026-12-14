@@ -1,0 +1,2 @@
+Fossa.API.Persistence.Mongo.Entities.CompanySettingsMongoEntity.TenantID.get -> System.Guid
+Fossa.API.Persistence.Mongo.Entities.CompanySettingsMongoEntity.TenantID.set -> void

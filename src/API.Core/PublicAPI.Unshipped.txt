@@ -1,3 +1,7 @@
+Fossa.API.Core.Entities.CompanySettingsEntity.CompanySettingsEntity(Fossa.API.Core.Entities.CompanySettingsId ID, System.Guid TenantID, Fossa.API.Core.Entities.CompanyId CompanyId, Fossa.API.Core.Entities.ColorSchemeId ColorSchemeId) -> void
+Fossa.API.Core.Entities.CompanySettingsEntity.Deconstruct(out Fossa.API.Core.Entities.CompanySettingsId ID, out System.Guid TenantID, out Fossa.API.Core.Entities.CompanyId CompanyId, out Fossa.API.Core.Entities.ColorSchemeId ColorSchemeId) -> void
+Fossa.API.Core.Entities.CompanySettingsEntity.TenantID.get -> System.Guid
+Fossa.API.Core.Entities.CompanySettingsEntity.TenantID.init -> void
 Fossa.API.Core.Messages.Commands.TenantEntityCommand<TEntity, TEntityIdentity, TTenantIdentity>.TenantEntityReferences.get -> System.Collections.Generic.IEnumerable<TIKSN.Integration.Messages.EntityReference<TEntityIdentity>!>!
 Fossa.API.Core.Messages.Commands.TenantUserEntityCommand<TEntity, TEntityIdentity, TTenantIdentity, TUserIdentity>.TenantEntityReferences.get -> System.Collections.Generic.IEnumerable<TIKSN.Integration.Messages.EntityReference<TEntityIdentity>!>!
 Fossa.API.Core.Messages.Queries.TenantEntityQuery<TEntity, TEntityIdentity, TTenantIdentity, TResult>.TenantEntityReferences.get -> System.Collections.Generic.IEnumerable<TIKSN.Integration.Messages.EntityReference<TEntityIdentity>!>!

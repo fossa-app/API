@@ -65,8 +65,6 @@ Fossa.API.Core.Entities.CompanySettingsEntity.ColorSchemeId.init -> void
 Fossa.API.Core.Entities.CompanySettingsEntity.CompanyId.get -> Fossa.API.Core.Entities.CompanyId
 Fossa.API.Core.Entities.CompanySettingsEntity.CompanyId.init -> void
 Fossa.API.Core.Entities.CompanySettingsEntity.CompanySettingsEntity(Fossa.API.Core.Entities.CompanySettingsEntity! original) -> void
-Fossa.API.Core.Entities.CompanySettingsEntity.CompanySettingsEntity(Fossa.API.Core.Entities.CompanySettingsId ID, Fossa.API.Core.Entities.CompanyId CompanyId, Fossa.API.Core.Entities.ColorSchemeId ColorSchemeId) -> void
-Fossa.API.Core.Entities.CompanySettingsEntity.Deconstruct(out Fossa.API.Core.Entities.CompanySettingsId ID, out Fossa.API.Core.Entities.CompanyId CompanyId, out Fossa.API.Core.Entities.ColorSchemeId ColorSchemeId) -> void
 Fossa.API.Core.Entities.CompanySettingsEntity.ID.get -> Fossa.API.Core.Entities.CompanySettingsId
 Fossa.API.Core.Entities.CompanySettingsEntity.ID.init -> void
 Fossa.API.Core.Entities.CompanySettingsId
