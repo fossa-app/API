@@ -89,6 +89,11 @@ public class TestKafkaProducer : IProducer<string?, byte[]>
   {
     throw new NotImplementedException();
   }
+
+  public void SetSaslCredentials(string username, string password)
+  {
+    throw new NotImplementedException();
+  }
 }
 
 
