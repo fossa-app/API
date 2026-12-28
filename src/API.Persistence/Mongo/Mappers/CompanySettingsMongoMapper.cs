@@ -33,6 +33,7 @@ public class CompanySettingsMongoMapper : IMapper<CompanySettingsMongoEntity, Co
   {
     return new CompanySettingsEntity(
       _dataIdentityToDomainIdentityMapper.Map(source.ID),
+      source.TenantID,
       _companyDataIdentityToDomainIdentityMapper.Map(source.CompanyId),
       _colorSchemeDataToDomainMapper.Map(source.ColorSchemeId ?? string.Empty));
   }
@@ -42,6 +43,7 @@ public class CompanySettingsMongoMapper : IMapper<CompanySettingsMongoEntity, Co
     return new CompanySettingsMongoEntity
     {
       ID = _domainIdentityToDataIdentityMapper.Map(source.ID),
+      TenantID = source.TenantID,
       CompanyId = _companyDomainIdentityToDataIdentityMapper.Map(source.CompanyId),
       ColorSchemeId = _colorSchemeDomainToDataMapper.Map(source.ColorSchemeId),
     };

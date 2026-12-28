@@ -1,4 +1,4 @@
-FROM --platform=$TARGETARCH mcr.microsoft.com/dotnet/sdk:10.0.403 AS build
+FROM --platform=$TARGETARCH mcr.microsoft.com/dotnet/sdk:11.0.101 AS build
 ARG TARGETARCH
 WORKDIR /source
 COPY --link . /source
@@ -6,8 +6,8 @@ RUN dotnet restore --runtime linux-$TARGETARCH
 WORKDIR /source/src/API.Web
 RUN dotnet publish --no-restore --configuration Release --runtime linux-$TARGETARCH --no-self-contained --output /app
 
-FROM --platform=$TARGETARCH mcr.microsoft.com/dotnet/aspnet:10.0.14 AS runtime
-RUN apt-get update && apt-get upgrade -y && apt-get install -y curl=8.5.0-2ubuntu10.16 && apt-get clean
+FROM --platform=$TARGETARCH mcr.microsoft.com/dotnet/aspnet:11.0.1 AS runtime
+RUN apt-get update && apt-get upgrade -y && apt-get install -y curl=8.18.0-1ubuntu2.9 && apt-get clean
 WORKDIR /app
 COPY --link --from=build /app .
 USER app

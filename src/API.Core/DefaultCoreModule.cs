@@ -4,6 +4,7 @@ using Fossa.API.Core.Relationship;
 using Fossa.API.Core.Services;
 using Fossa.API.Core.Telemetry;
 using Fossa.API.Core.TimeZone;
+using TIKSN.Data;
 using TIKSN.Data.BareEntityResolvers;
 using TIKSN.Identity;
 
@@ -15,12 +16,7 @@ public class DefaultCoreModule : Module
   protected override void Load(ContainerBuilder builder)
 #pragma warning restore MA0051 // Method is too long
   {
-    RegisterStronglyTypedIds(builder);
-
-    builder
-      .RegisterType<TenantBareEntityResolver<CompanyEntity, CompanyId, Guid>>()
-      .AsImplementedInterfaces()
-      .InstancePerLifetimeScope();
+    RegisterIdentityGeneratorsAndBareEntityResolvers(builder);
 
     builder
       .RegisterType<SystemInitializer>()
@@ -88,20 +84,27 @@ public class DefaultCoreModule : Module
       .SingleInstance();
   }
 
-  private static void RegisterStronglyTypedId<TSource, TDestination>(ContainerBuilder builder)
+  private static void RegisterIdentityGeneratorAndBareEntityResolver<TDataIdentity, TEntityIdentity, TDomainEntity>(ContainerBuilder builder)
+     where TDomainEntity : ITenantEntity<TEntityIdentity, Guid>
+    where TEntityIdentity : IEquatable<TEntityIdentity>
   {
     builder
-      .RegisterType<MapperIdentityGenerator<TSource, TDestination>>()
+      .RegisterType<MapperIdentityGenerator<TDataIdentity, TEntityIdentity>>()
       .AsImplementedInterfaces()
       .SingleInstance();
+
+    builder
+      .RegisterType<TenantBareEntityResolver<TDomainEntity, TEntityIdentity, Guid>>()
+      .AsImplementedInterfaces()
+      .InstancePerLifetimeScope();
   }
 
-  private static void RegisterStronglyTypedIds(ContainerBuilder builder)
+  private static void RegisterIdentityGeneratorsAndBareEntityResolvers(ContainerBuilder builder)
   {
-    RegisterStronglyTypedId<long, CompanyId>(builder);
-    RegisterStronglyTypedId<long, CompanySettingsId>(builder);
-    RegisterStronglyTypedId<long, EmployeeId>(builder);
-    RegisterStronglyTypedId<long, BranchId>(builder);
-    RegisterStronglyTypedId<long, DepartmentId>(builder);
+    RegisterIdentityGeneratorAndBareEntityResolver<long, CompanyId, CompanyEntity>(builder);
+    RegisterIdentityGeneratorAndBareEntityResolver<long, CompanySettingsId, CompanySettingsEntity>(builder);
+    RegisterIdentityGeneratorAndBareEntityResolver<long, EmployeeId, EmployeeEntity>(builder);
+    RegisterIdentityGeneratorAndBareEntityResolver<long, BranchId, BranchEntity>(builder);
+    RegisterIdentityGeneratorAndBareEntityResolver<long, DepartmentId, DepartmentEntity>(builder);
   }
 }

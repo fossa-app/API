@@ -44,7 +44,7 @@ public class CompanySettingsCreationCommandHandler : IRequestHandler<CompanySett
     }
 
     var id = _identityGenerator.Generate();
-    CompanySettingsEntity entity = new(id, companyEntity.ID, request.ColorSchemeId);
+    CompanySettingsEntity entity = new(id, companyEntity.TenantID, companyEntity.ID, request.ColorSchemeId);
     await _companySettingsRepository.AddAsync(entity, cancellationToken).ConfigureAwait(false);
 
     var createdEvent = new CompanySettingsCreatedEvent(
